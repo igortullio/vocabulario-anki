@@ -1,0 +1,9 @@
+.card { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+        color: #222; background: #faf7f0; padding: 12px; }
+.nightMode.card, .nightMode .card { color: #eee; background: #1e1e1e; }
+.word { font-size: 2.2em; font-weight: 700; margin-top: 24px; }
+.img img { width: 110px; height: 110px; margin: 10px auto; }
+.meaning { font-size: 1.35em; margin: 8px 0 14px; }
+.example { font-style: italic; max-width: 520px; margin: 0 auto; padding: 10px 14px;
+           border-left: 4px solid #b8860b; background: rgba(184,134,11,.08); text-align: left; }
+.tip { font-size: .95em; margin-top: 12px; opacity: .85; }
