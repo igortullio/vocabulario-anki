@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Troca o ícone de palavras concretas pela foto principal do artigo da Wikipédia.
+"""Põe nas palavras concretas a foto principal do artigo da Wikipédia.
 
 Uso: python scripts/fetch_photos.py
 
@@ -8,7 +8,7 @@ baixa a imagem principal do artigo (de Wikimedia Commons), salva em
 src/media/foto_<n>.jpg, aponta a coluna `imagem` de words.csv para ela e grava
 autor e licença em src/data/credits.csv.
 Linhas com a coluna `foto` preenchida já foram baixadas e são puladas;
-`-` marca uma foto recusada na revisão (a palavra fica com o ícone).
+`-` marca uma foto recusada na revisão (a palavra fica sem imagem).
 """
 import csv, re, time
 from pathlib import Path

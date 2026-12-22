@@ -13,7 +13,7 @@ Cada palavra é uma nota com um card:
 
 | Frente | Verso |
 | --- | --- |
-| palavra | imagem, significado, frase de exemplo do dia a dia e dica (etimologia, sinônimos, confusões comuns) |
+| palavra | significado, frase de exemplo do dia a dia, dica (etimologia, sinônimos, confusões comuns) e, nas palavras concretas, uma foto |
 
 Os cards novos aparecem em ordem aleatória (a mesma em todo build, então
 atualizar o baralho não embaralha de novo).
@@ -42,7 +42,7 @@ Exemplo: `tag:Livro::Os_Três_Mosqueteiros::Cap::5*` pega os capítulos 50 a 59.
 src/data/words.csv     uma linha por palavra
 src/data/photos.csv    palavras concretas e o artigo da Wikipédia de onde vem a foto
 src/data/credits.csv   autor e licença de cada foto (gerado)
-src/media/             imagens (ícones OpenMoji por padrão)
+src/media/             fotos (Wikimedia Commons)
 src/templates/         frente, verso e CSS dos cards
 scripts/build.py       gera build/Vocabulario.apkg
 scripts/fetch_photos.py baixa as fotos da Wikipédia/Commons
@@ -74,16 +74,14 @@ nota, e mudá-la cria um card novo (perdendo o histórico).
 
 ## Fotos
 
-Palavras concretas (cimitarra, genuflexório, coche…) podem ter foto em vez de
-ícone. Liste a palavra e o artigo da Wikipédia em inglês em
+Palavras concretas (cimitarra, estribo, campanário…) podem ter foto; as outras
+ficam sem imagem. Liste a palavra e o artigo da Wikipédia em inglês em
 `src/data/photos.csv` e rode o workflow **Fetch photos** (aba *Actions* →
 *Run workflow*) ou, localmente, `python scripts/fetch_photos.py`. O autor e a
 licença de cada foto aparecem no verso do card e em `src/data/credits.csv`.
-Revise as fotos baixadas: quando uma não servir, apague o arquivo, devolva o
-ícone na coluna `imagem` e ponha `-` na coluna `foto` de `photos.csv`.
+Revise as fotos baixadas: quando uma não servir, apague o arquivo, esvazie a
+coluna `imagem` e ponha `-` na coluna `foto` de `photos.csv`.
 
 ## Créditos
 
-Ícones: [OpenMoji](https://openmoji.org/), licença
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Fotos: Wikimedia Commons, cada uma com autor e licença em `src/data/credits.csv`.
