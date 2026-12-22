@@ -7,7 +7,8 @@ Para cada linha de src/data/photos.csv (palavra, artigo da Wikipédia em inglês
 baixa a imagem principal do artigo (de Wikimedia Commons), salva em
 src/media/foto_<n>.jpg, aponta a coluna `imagem` de words.csv para ela e grava
 autor e licença em src/data/credits.csv.
-Linhas com a coluna `foto` preenchida já foram baixadas e são puladas.
+Linhas com a coluna `foto` preenchida já foram baixadas e são puladas;
+`-` marca uma foto recusada na revisão (a palavra fica com o ícone).
 """
 import csv, re, time
 from pathlib import Path

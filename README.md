@@ -79,6 +79,8 @@ Palavras concretas (cimitarra, genuflexório, coche…) podem ter foto em vez de
 `src/data/photos.csv` e rode o workflow **Fetch photos** (aba *Actions* →
 *Run workflow*) ou, localmente, `python scripts/fetch_photos.py`. O autor e a
 licença de cada foto aparecem no verso do card e em `src/data/credits.csv`.
+Revise as fotos baixadas: quando uma não servir, apague o arquivo, devolva o
+ícone na coluna `imagem` e ponha `-` na coluna `foto` de `photos.csv`.
 
 ## Créditos
 
