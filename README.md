@@ -15,6 +15,11 @@ Cada palavra é uma nota com um card:
 | --- | --- |
 | palavra | significado, frase de exemplo do dia a dia, dica (etimologia, sinônimos, confusões comuns) e, nas palavras concretas, uma foto |
 
+A palavra é lida em voz alta (português do Brasil) pelo leitor de texto do
+próprio Anki, com as vozes do sistema: não há arquivos de áudio no baralho.
+Se não ouvir nada, instale uma voz em português nas configurações do
+aparelho (no iPhone/Mac: Acessibilidade → Conteúdo Falado → Vozes).
+
 Os cards novos aparecem em ordem aleatória (a mesma em todo build, então
 atualizar o baralho não embaralha de novo).
 
