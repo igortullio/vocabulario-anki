@@ -40,9 +40,12 @@ Exemplo: `tag:Livro::Os_Três_Mosqueteiros::Cap::5*` pega os capítulos 50 a 59.
 
 ```
 src/data/words.csv     uma linha por palavra
+src/data/photos.csv    palavras concretas e o artigo da Wikipédia de onde vem a foto
+src/data/credits.csv   autor e licença de cada foto (gerado)
 src/media/             imagens (ícones OpenMoji por padrão)
 src/templates/         frente, verso e CSS dos cards
 scripts/build.py       gera build/Vocabulario.apkg
+scripts/fetch_photos.py baixa as fotos da Wikipédia/Commons
 ```
 
 ### Colunas de `words.csv`
@@ -69,7 +72,16 @@ python scripts/build.py
 Não mude o texto da coluna `palavra` de uma linha que já existe: ela é o ID da
 nota, e mudá-la cria um card novo (perdendo o histórico).
 
+## Fotos
+
+Palavras concretas (cimitarra, genuflexório, coche…) podem ter foto em vez de
+ícone. Liste a palavra e o artigo da Wikipédia em inglês em
+`src/data/photos.csv` e rode o workflow **Fetch photos** (aba *Actions* →
+*Run workflow*) ou, localmente, `python scripts/fetch_photos.py`. O autor e a
+licença de cada foto aparecem no verso do card e em `src/data/credits.csv`.
+
 ## Créditos
 
 Ícones: [OpenMoji](https://openmoji.org/), licença
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Fotos: Wikimedia Commons, cada uma com autor e licença em `src/data/credits.csv`.

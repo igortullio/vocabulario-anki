@@ -15,9 +15,9 @@ SRC = ROOT / "src"
 BUILD = ROOT / "build"
 
 # IDs fixos: importar uma versão nova atualiza os cards em vez de duplicar.
-MODEL_ID = 1734700001
+MODEL_ID = 1734700002
 DECK_ID = 1734700101
-FIELDS = ["Palavra", "Significado", "Exemplo", "Dica", "Imagem"]
+FIELDS = ["Palavra", "Significado", "Exemplo", "Dica", "Imagem", "Crédito"]
 
 
 def template(name):
@@ -46,6 +46,13 @@ def main():
     with (SRC / "data" / "words.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
+    credits = {}
+    cpath = SRC / "data" / "credits.csv"
+    if cpath.exists():
+        with cpath.open(encoding="utf-8") as f:
+            for c in csv.DictReader(f):
+                credits[c["arquivo"]] = f'Foto: {c["autor"] or "autor desconhecido"}, {c["licenca"]}, Wikimedia Commons'
+
     seen, media = set(), []
     for r in rows:
         word = r["palavra"].strip()
@@ -69,7 +76,7 @@ def main():
                     tags.append(f"Livro::{tag(r['livro'])}::Cap::" + (c.zfill(2) if c.isdigit() else tag(c)))
         deck.add_note(WordNote(model=model, tags=tags, fields=[
             html.escape(word), html.escape(r["significado"]), html.escape(r["exemplo"]),
-            html.escape(r["dica"]), img]))
+            html.escape(r["dica"]), img, html.escape(credits.get(r["imagem"], ""))]))
 
     # Ordem aleatória fixa (a mesma em todo build).
     random.Random(42).shuffle(deck.notes)

@@ -7,3 +7,4 @@
 .example { font-style: italic; max-width: 520px; margin: 0 auto; padding: 10px 14px;
            border-left: 4px solid #b8860b; background: rgba(184,134,11,.08); text-align: left; }
 .tip { font-size: .95em; margin-top: 12px; opacity: .85; }
+.credit { font-size: .7em; opacity: .5; margin-top: 16px; }
