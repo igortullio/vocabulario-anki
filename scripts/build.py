@@ -5,6 +5,7 @@ Uso: python scripts/build.py
 """
 import csv
 import html
+import os
 import random
 from pathlib import Path
 
@@ -17,6 +18,12 @@ BUILD = ROOT / "build"
 # IDs fixos: importar uma versão nova atualiza os cards em vez de duplicar.
 MODEL_ID = 1734700002
 DECK_ID = 1734700101
+# O nome do baralho. A sincronização passa aqui o baralho em que os cards já estão no Anki.
+DECK_NAME = os.environ.get("ANKI_DECK") or "Português"
+DESCRIPTION = ("Palavras incomuns do português. Fotos: Wikimedia Commons; autor e licença de cada uma em "
+               "https://github.com/igortullio/anki-portuguese-vocabulary/blob/main/src/data/credits.csv")
+# Dica e Crédito ficam guardados na nota, mas não aparecem no card.
+# Não mude esta lista: o Anki trataria como outro tipo de nota.
 FIELDS = ["Palavra", "Significado", "Exemplo", "Dica", "Imagem", "Crédito"]
 
 
@@ -42,7 +49,7 @@ def main():
                     "qfmt": template("front.html"), "afmt": template("back.html")}],
         css=template("style.css"),
     )
-    deck = genanki.Deck(DECK_ID, "Vocabulário")
+    deck = genanki.Deck(DECK_ID, DECK_NAME, DESCRIPTION)
     with (SRC / "data" / "words.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
